@@ -1,0 +1,11 @@
+[phases.setup]
+nixPkgs = ["python311"]
+
+[phases.build]
+nixPkgs = ["python311"]
+
+[phases.install]
+nixPkgs = ["python311"]
+
+[start]
+cmd = "gunicorn --workers 4 --bind 0.0.0.0:3002 --log-level info app:app"
