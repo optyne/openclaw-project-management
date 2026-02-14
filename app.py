@@ -2,6 +2,7 @@
 """
 OpenClaw Project Management System - Web Interface
 Advanced UI/UX Pro Max Design with Enterprise Security
+Fixed Python Code
 """
 
 from flask import Flask, render_template, jsonify, request, make_response
@@ -25,7 +26,6 @@ def add_security_headers(response):
     response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self';"
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
     response.headers['Permissions-Policy'] = 'geolocation=(), microphone=(), camera=()'
-    response.headers['X-Powered-By'] = 'OpenClaw Project Management'
     return response
 
 app.after_request(add_security_headers)
@@ -61,19 +61,19 @@ def rate_limit(f):
         return f(*args, **kwargs)
     return decorated_function
 
-# Sample project data - Enhanced with more details
+# Sample project data - Fixed null values
 projects = [
     {
         "id": "proj-001",
         "name": "OpenClaw Multi-Agent System",
         "type": "系統平台",
-        "description": "多 Agent 自動化專案管理系統 - 使用 5 個智能 Agent 自動化您的工作流程",
+        "description": "多 Agent 自動化專案管理系統",
         "created_at": "2026-02-14T22:30:00Z",
         "updated_at": "2026-02-14T23:30:00Z",
         "status": "completed",
         "progress": 100,
         "priority": "high",
-        "tags": ["multi-agent", "project-management", "automation", "ai", "productivity"],
+        "tags": ["multi-agent", "project-management", "automation"],
         "agents": {
             "master": {"status": "active", "progress": 100, "last_active": "2026-02-14T23:30:00Z"},
             "research": {"status": "completed", "progress": 100, "last_active": "2026-02-14T22:35:00Z"},
@@ -82,10 +82,10 @@ projects = [
             "documentation": {"status": "completed", "progress": 100, "last_active": "2026-02-14T22:50:00Z"}
         },
         "documents": {
-            "research": "完成研究文檔 - 包含市場分析、競品研究和技術選型",
-            "design": "完成設計文檔 - 包含 UI/UX 設計、系統架構和數據庫設計",
-            "technical": "完成技術文檔 - 包含 API 文檔、部署指南和代碼規範",
-            "final": "完成最終文檔 - 包含用戶手冊、維護指南和未來規劃"
+            "research": "完成研究文檔",
+            "design": "完成設計文檔",
+            "technical": "完成技術文檔",
+            "final": "完成最終文檔"
         },
         "metrics": {
             "total_tasks": 25,
@@ -98,7 +98,7 @@ projects = [
         "id": "proj-002",
         "name": "AI SaaS Dashboard",
         "type": "SaaS 產品",
-        "description": "為 SaaS 產品開發的 AI 驅動儀表盤 - 包含實時數據分析和可視化",
+        "description": "為 SaaS 產品開發的 AI 儀表盤 - 包含實時數據分析和可視化",
         "created_at": "2026-02-14T22:30:00Z",
         "updated_at": "2026-02-14T22:30:00Z",
         "status": "in_progress",
@@ -110,7 +110,7 @@ projects = [
             "research": {"status": "completed", "progress": 100, "last_active": "2026-02-14T22:35:00Z"},
             "design": {"status": "completed", "progress": 100, "last_active": "2026-02-14T22:40:00Z"},
             "development": {"status": "in_progress", "progress": 75, "last_active": "2026-02-14T23:20:00Z"},
-            "documentation": {"status": "pending", "progress": 0, "last_active": null}
+            "documentation": {"status": "pending", "progress": 0, "last_active": "N/A"}
         },
         "documents": {
             "research": "完成 - 市場需求分析",
@@ -138,10 +138,10 @@ projects = [
         "tags": ["mobile", "ecommerce", "flutter", "ios", "android", "cross-platform"],
         "agents": {
             "master": {"status": "active", "progress": 100, "last_active": "2026-02-14T23:25:00Z"},
-            "research": {"status": "pending", "progress": 0, "last_active": null},
-            "design": {"status": "pending", "progress": 0, "last_active": null},
-            "development": {"status": "pending", "progress": 0, "last_active": null},
-            "documentation": {"status": "pending", "progress": 0, "last_active": null}
+            "research": {"status": "pending", "progress": 0, "last_active": "N/A"},
+            "design": {"status": "pending", "progress": 0, "last_active": "N/A"},
+            "development": {"status": "pending", "progress": 0, "last_active": "N/A"},
+            "documentation": {"status": "pending", "progress": 0, "last_active": "N/A"}
         },
         "documents": {
             "research": "待定 - 移動應用市場研究",
@@ -169,10 +169,10 @@ projects = [
         "tags": ["healthcare", "analytics", "data", "visualization", "ai", "medical"],
         "agents": {
             "master": {"status": "active", "progress": 100, "last_active": "2026-02-14T23:25:00Z"},
-            "research": {"status": "pending", "progress": 0, "last_active": null},
-            "design": {"status": "pending", "progress": 0, "last_active": null},
-            "development": {"status": "pending", "progress": 0, "last_active": null},
-            "documentation": {"status": "pending", "progress": 0, "last_active": null}
+            "research": {"status": "pending", "progress": 0, "last_active": "N/A"},
+            "design": {"status": "pending", "progress": 0, "last_active": "N/A"},
+            "development": {"status": "pending", "progress": 0, "last_active": "N/A"},
+            "documentation": {"status": "pending", "progress": 0, "last_active": "N/A"}
         },
         "documents": {
             "research": "待定 - 醫療數據研究",
@@ -223,7 +223,7 @@ projects = [
 @app.route('/')
 @rate_limit
 def index():
-    """首頁：項目列表（HTML UI）- 使用 UI/UX Pro Max 設計"""
+    """首頁：項目列表（HTML）- 使用 UI/UX Pro Max 設計"""
     response = make_response(render_template('index.html', projects=projects))
     return response
 
@@ -237,7 +237,7 @@ def api_projects():
         "total": len(projects),
         "message": "使用 UI/UX Pro Max 設計系統構建",
         "timestamp": datetime.utcnow().isoformat(),
-        "version": "2.0.0",
+        "version": "2.1.0",
         "features": {
             "ui_styles": 57,
             "color_schemes": 95,
@@ -265,7 +265,7 @@ def health():
     return jsonify({
         "status": "ok",
         "timestamp": datetime.utcnow().isoformat(),
-        "version": "2.0.0",
+        "version": "2.1.0",
         "environment": os.getenv('ENVIRONMENT', 'production'),
         "security": "enterprise-grade",
         "ui_framework": "UI/UX Pro Max"
@@ -294,7 +294,7 @@ def api_metrics():
             "completed_projects": len([p for p in projects if p['status'] == 'completed']),
             "in_progress_projects": len([p for p in projects if p['status'] == 'in_progress']),
             "planning_projects": len([p for p in projects if p['status'] == 'planning']),
-            "active_agents": list(active_agents),
+            "active_agents": len(active_agents),
             "total_tasks": sum(p['metrics']['total_tasks'] for p in projects),
             "completed_tasks": sum(p['metrics']['completed_tasks'] for p in projects),
             "pending_tasks": sum(p['metrics']['pending_tasks'] for p in projects)
